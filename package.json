@@ -1,0 +1,31 @@
+{
+  "name": "kanbun_studio",
+  "version": "1.0.0",
+  "license": "MIT",
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "NODE_ENV=development concurrently -k \"yarn vite\" \"yarn dev:main\"",
+    "dev:main": "node esbuild.main.js && electron .",
+    "build": "yarn build:renderer && yarn build:main",
+    "build:renderer": "vite build",
+    "build:main": "node esbuild.main.js",
+    "start": "NODE_ENV=production electron ."
+  },
+  "devDependencies": {
+    "@types/electron": "^1.6.12",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "concurrently": "^9.2.1",
+    "electron": "^39.2.1",
+    "esbuild": "^0.27.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}
